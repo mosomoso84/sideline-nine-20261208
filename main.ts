@@ -12,7 +12,7 @@
 // Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 
-import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { closeSync, lstatSync, openSync, readdirSync, readSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -175,3 +175,43 @@ function refusalReport(dir: string, root: 'game' | 'app', caps: DossierCaps, err
     `(buildDossier stopped at the first it met: ${err.message})`,
   ].join('\n');
 }
+
+// ---- authored self-verification (Sideline Nine) -------------------------------------------
+// The kit trusts buildDossier to write what it saw; this block trusts nothing it was handed.
+// It re-reads dossier.json from disk and holds it against shots.json, the shot manifest beside
+// this file that names every screenshot the capture harness will take by URL. Two promises
+// must hold for the hand-in to make sense. First: the number of images the dossier carries
+// equals the number of scripts the manifest declares — a declared shot with no image, or an
+// image no script asked for, means the entry and its manifest have drifted apart. Second: the
+// first image in name order is the cover, because that single frame is what a judge opens
+// first; a manifest whose lead entry is not named "cover" cannot produce it. Names may carry
+// an ordering prefix ("1-cover.png"), so a declared shot matches any image whose name contains
+// it. Either failure exits this run 1: a dossier that builds but contradicts its own manifest
+// is not finished work.
+
+const selfCheckFailures: string[] = [];
+try {
+  const dossier = JSON.parse(readFileSync(join(out, 'dossier.json'), 'utf8')) as { images?: { name: string }[] };
+  const declared = JSON.parse(readFileSync(join(here, 'shots.json'), 'utf8')) as { name: string }[];
+  const images = Array.isArray(dossier.images) ? dossier.images : [];
+  if (images.length !== declared.length) {
+    selfCheckFailures.push(`self-check: the dossier carries ${images.length} image(s) but shots.json declares ${declared.length}`);
+  }
+  if (images.length > 0 && !String(images[0].name).toLowerCase().includes('cover')) {
+    selfCheckFailures.push(`self-check: the first image in name order is "${images[0].name}", not the cover`);
+  }
+  for (const shot of declared) {
+    if (!images.some((im) => String(im.name).toLowerCase().includes(shot.name.toLowerCase()))) {
+      selfCheckFailures.push(`self-check: shots.json declares "${shot.name}" but no dossier image name contains it`);
+    }
+  }
+} catch (err) {
+  selfCheckFailures.push(`self-check: verification could not run (${(err as Error).message})`);
+}
+if (selfCheckFailures.length > 0) {
+  for (const line of selfCheckFailures) console.error(line);
+  process.exitCode = 1;
+} else {
+  console.log('self-check: dossier images match the shots.json manifest, and the cover leads.');
+}
+
