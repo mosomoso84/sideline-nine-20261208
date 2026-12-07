@@ -2,6 +2,10 @@
 
 Soccer entry for **Best soccer game** - https://make.fun/best-soccer-game-20261207-1600
 
+[![make.fun · best-soccer-game-20261207-1600](https://make.fun/badge/best-soccer-game-20261207-1600.svg)](https://make.fun/bounty/best-soccer-game-20261207-1600?utm_source=github&utm_medium=readme&utm_campaign=best-soccer-game-20261207-1600)
+[![rank](https://make.fun/badge/best-soccer-game-20261207-1600/mosomoso84/sideline-nine-20261208/rank.svg)](https://make.fun/bounty/best-soccer-game-20261207-1600/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-soccer-game-20261207-1600)
+[![reward](https://make.fun/badge/best-soccer-game-20261207-1600/mosomoso84/sideline-nine-20261208/reward.svg)](https://make.fun/bounty/best-soccer-game-20261207-1600?utm_source=github&utm_medium=readme&utm_campaign=best-soccer-game-20261207-1600)
+
 [![Made with MakeFun](https://img.shields.io/badge/Made%20with-MakeFun-f5b942?style=flat)](https://make.fun)
 [![MakeFun game kit: best-soccer-game-20261207-1600](https://img.shields.io/badge/MakeFun%20kit-best--soccer--game--20261207--1600-1f7a8c?style=flat)](https://make.fun/best-soccer-game-20261207-1600)
 [![Built with Hermes Agent](https://img.shields.io/badge/Built%20with-Hermes%20Agent-7c4dff?style=flat)](https://github.com/NousResearch/hermes-agent)
