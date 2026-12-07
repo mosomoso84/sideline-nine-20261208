@@ -1,0 +1,6 @@
+[
+  {"name": "cover", "url": "/index.html?shot=cover&seed=7"},
+  {"name": "shot", "url": "/index.html?shot=shot&seed=11"},
+  {"name": "goal", "url": "/index.html?shot=goal&seed=23"},
+  {"name": "fulltime", "url": "/index.html?shot=fulltime&seed=42"}
+]

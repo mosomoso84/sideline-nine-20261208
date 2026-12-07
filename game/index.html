@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Sideline Nine — 5v5 Soccer</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #05060a; height: 100%; overflow: hidden; }
+  body { display: flex; align-items: center; justify-content: center; }
+  /* キャンバスは 960x540 固定。CSS scale はここだけ（canvas.width/height は変えない） */
+  canvas#game {
+    width: min(960px, 100vw);
+    height: auto;
+    aspect-ratio: 16 / 9;
+    display: block;
+    background: #12141c;
+  }
+</style>
+</head>
+<body>
+<canvas id="game" width="960" height="540"></canvas>
+<script src="src/01_match_config.js"></script>
+<script src="src/02_match_state.js"></script>
+<script src="src/03_ai_tactics.js"></script>
+<script src="src/04_ball_physics.js"></script>
+<script src="src/05_input_kit.js"></script>
+<script src="src/06_hash_noise.js"></script>
+<script src="src/07_render_stadium.js"></script>
+<script src="src/08_render_players.js"></script>
+<script src="src/09_shot_director.js"></script>
+<script src="src/10_game_main.js"></script>
+</body>
+</html>
