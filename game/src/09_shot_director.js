@@ -8,9 +8,9 @@ function SD_setup(st, id) {
   st.shot = id;
   const T = st.tick;
   if (id === 'cover') {
-    // RED 2-1 BLUE・78'。パス直後のグラウンダー弧 + 受け手ガイド + プレス2人 + スプリント砂埃。
-    st.goals = [{ min: 31, team: 0, num: 10 }, { min: 45, team: 1, num: 9 }, { min: 63, team: 0, num: 11 }];
-    st.playTicks = 78 * MC_MIN_TICKS + 20;
+    // RED 2-1 BLUE・79'。パス直後のグラウンダー弧 + 受け手ガイド + プレス2人 + スプリント砂埃。
+    st.goals = [{ min: 23, team: 0, num: 11 }, { min: 40, team: 1, num: 9 }, { min: 71, team: 0, num: 11 }];
+    st.playTicks = 79 * MC_MIN_TICKS + 20;
     AI_resetPositions(st);
     const h = st.players[3], r = st.players[4];                       // RED No.10 保持 → No.11 へ
     h.x = 596; h.y = 322; h.facing = -0.55;
@@ -24,21 +24,21 @@ function SD_setup(st, id) {
     st.sd = { pred: function (s) { return s.tick >= T + 15 && s.ball.holder === -1 && s.ball.passFlag > 0; }, wait: 6,
               direct: { t: T + 6, from: 3, to: 4, done: false } };   // パス直後の飛行フレームで凍結（弧+受け手ガイドが主役）
   } else if (id === 'shot') {
-    // 高弾道シュート vs GK ダイブ。空中/地上2本軌跡が開いた瞬間で凍結。
-    st.goals = [{ min: 22, team: 0, num: 11 }, { min: 55, team: 1, num: 9 }];
+    // ロブ（ペナルティエリア外・頂点付近で凍結）。スコアは 67' 時点で 1-1（このロブが 71' の 2-1 になる手前）。
+    st.goals = [{ min: 23, team: 0, num: 11 }, { min: 40, team: 1, num: 9 }];
     st.playTicks = 67 * MC_MIN_TICKS;
     AI_resetPositions(st);
     const f = st.players[4];
-    f.x = 782; f.y = 252; f.facing = 0;
+    f.x = 758; f.y = 252; f.facing = 0;                                // PA（x>=794）外からのロブ
     st.ball.holder = 4; st.ball.lastKicker = 4; st.active = 4;
-    IK_dispatch(st, T + 3, 'z', true);                                // チャージ開始
-    IK_dispatch(st, T + 26, 'z', false);                              // 約23tick分ためて放つ
+    IK_dispatch(st, T + 3, 'z', true);                                 // チャージ開始
+    IK_dispatch(st, T + 26, 'z', false);                               // 約23tick分ためて放つ
     st.phase = MS_PLAYING; st.phaseTick = 0;
     const gk = st.players[5];
-    st.sd = { pred: function (s) { return s.ball.z > 18 && gk.diving > 0; }, wait: 2 };
+    st.sd = { pred: function (s) { return gk.diving > 0 && s.ball.z > 24 && Math.abs(s.ball.vz) < 1.6; }, wait: 2 };
   } else if (id === 'goal') {
     // GOAL_FREEZE 直後。観客ウェーブ + 旗 + 紙吹雪 + ネット凹み + GOAL バナー。
-    st.goals = [{ min: 14, team: 0, num: 11 }, { min: 39, team: 1, num: 9 }, { min: 52, team: 0, num: 10 }, { min: 71, team: 0, num: 11 }];
+    st.goals = [{ min: 23, team: 0, num: 11 }, { min: 40, team: 1, num: 9 }, { min: 71, team: 0, num: 11 }];
     st.playTicks = 71 * MC_MIN_TICKS;
     AI_resetPositions(st);
     st.phase = MS_FREEZE; st.phaseTick = 12;
@@ -48,8 +48,8 @@ function SD_setup(st, id) {
     b.vx = 0; b.vy = 0; b.vz = 0; b.hist.length = 0;
     st.sd = { pred: function (s) { return s.phaseTick >= 46; }, wait: 2 };
   } else if (id === 'fulltime') {
-    // FULL TIME 画面。goals 配列と整合したスコア（RED 2-1）と得点王（No.10・2点）。
-    st.goals = [{ min: 12, team: 0, num: 10 }, { min: 40, team: 1, num: 9 }, { min: 74, team: 0, num: 10 }];
+    // FULL TIME 画面。goals 配列と整合したスコア（RED 2-1）と得点王（No.11・2点）。
+    st.goals = [{ min: 23, team: 0, num: 11 }, { min: 40, team: 1, num: 9 }, { min: 71, team: 0, num: 11 }];
     st.playTicks = MC_MATCH_MIN * MC_MIN_TICKS;
     AI_resetPositions(st);
     st.phase = MS_FULL;

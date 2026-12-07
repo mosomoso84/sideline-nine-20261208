@@ -107,6 +107,27 @@ function RP_ballTrail(ctx, st) {
     ctx.lineWidth = 1 + t * 4;
     ctx.beginPath(); ctx.moveTo(q0.x, q0.y - q0.z); ctx.lineTo(q1.x, q1.y - q1.z); ctx.stroke();
   }
+  if (b.z > 8) {                                                                       // ロブ可視化: 明るい点線の弧 + ボール〜影の縦破線（描画のみ・決定論不変）
+    ctx.strokeStyle = 'rgba(255,240,130,0.92)';                                       // 弧の頂点付近を歩く明るい黄の点線
+    ctx.lineWidth = 2; ctx.setLineDash([2, 6]);
+    ctx.beginPath();
+    let started = false;
+    for (const q of h) { if (q.z > 2) { if (!started) { ctx.moveTo(q.x, q.y - q.z); started = true; } else ctx.lineTo(q.x, q.y - q.z); } }
+    if (started) ctx.stroke();
+    ctx.strokeStyle = 'rgba(255,255,255,0.78)';                                       // ボールと真下の影を結ぶ縦破線
+    ctx.lineWidth = 1.5; ctx.setLineDash([3, 4]);
+    ctx.beginPath(); ctx.moveTo(b.x, b.y - b.z); ctx.lineTo(b.x, b.y + 4); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.strokeStyle = 'rgba(255,255,255,0.5)';                                        // 着弾予測リング（地面の影位置）
+    ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.ellipse(b.x, b.y + 4, 9, 3.6, 0, 0, Math.PI * 2); ctx.stroke();
+    if (b.z > 22) {                                                                    // LOB! 文字は補助（主役は弧と縦破線）
+      ctx.font = "bold 15px system-ui"; ctx.textAlign = "center";
+      ctx.lineWidth = 3; ctx.strokeStyle = "rgba(10,20,10,0.75)";
+      ctx.strokeText("LOB!", b.x + 26, b.y - b.z - 8);
+      ctx.fillStyle = "#ffe97a"; ctx.fillText("LOB!", b.x + 26, b.y - b.z - 8);
+    }
+  }
 }
 function RP_ball(ctx, st) {
   const b = st.ball;
